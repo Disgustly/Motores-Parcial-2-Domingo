@@ -26,7 +26,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 1900084f8f8190948b501d8c695b67fa, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1188,6 +1188,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (4)
@@ -1208,6 +1212,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -2310,6 +2318,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (5)
@@ -2326,6 +2338,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -42791,6 +42807,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (2)
@@ -42811,6 +42831,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -56682,7 +56706,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 1522867720}
-  m_VersionIndex: 1029
+  m_VersionIndex: 1053
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -73294,6 +73318,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (11)
@@ -99854,6 +99882,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (6)
@@ -99874,6 +99906,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -100219,6 +100255,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (3)
@@ -100239,6 +100279,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -101648,6 +101692,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (10)
@@ -101668,6 +101716,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -105228,6 +105280,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse
@@ -105248,6 +105304,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Size.x
       value: 1.3709354
@@ -175131,7 +175191,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 356747788}
-  m_VersionIndex: 1239
+  m_VersionIndex: 1263
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -178382,6 +178442,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (1)
@@ -178402,6 +178466,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -197947,6 +198015,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (7)
@@ -197967,6 +198039,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
@@ -206910,6 +206986,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (9)
@@ -206930,6 +207010,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -209251,6 +209335,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2912852295565394985, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 5784737326533795993, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_Name
       value: MeleeMouse (8)
@@ -209271,6 +209359,10 @@ PrefabInstance:
       propertyPath: rightFacingYaw
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 6854443021865172005, guid: d31d525a99feef1409b5448253a777cb, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0caf9c5db77f4f74397ec15d4468ced7, type: 2}
     - target: {fileID: 8366850967074064658, guid: d31d525a99feef1409b5448253a777cb, type: 3}
       propertyPath: m_IsTrigger
       value: 1
