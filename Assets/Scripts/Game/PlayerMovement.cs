@@ -23,6 +23,10 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody rb;
     private bool jumpWasHeld; // True while the knob stays in the jump zone
 
+                              // 1 = last walked right, -1 = last walked left. The attack uses this.
+    public float FacingX { get; private set; } = 1f;
+
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody>();
@@ -48,6 +52,8 @@ public class PlayerMovement : MonoBehaviour
         // Left and right work everywhere, including the diagonals.
         // Pushing up-left or up-right jumps and steers at the same time.
         float moveX = Mathf.Abs(input.x) > sideDeadzone ? input.x : 0f;
+
+        if (moveX != 0f) FacingX = Mathf.Sign(moveX);
 
         // Keep the current vertical speed so gravity and jumps keep working.
         // Z is always 0, so the player stays on the 2D plane.

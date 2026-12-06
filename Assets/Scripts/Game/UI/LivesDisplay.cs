@@ -1,41 +1,35 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class LivesDisplay : MonoBehaviour
 {
-    [SerializeField] private Image[] lifeIcons;     // The fish images, left to right
-    [SerializeField] private Sprite lifeSprite;     // The coloured fish
-    [SerializeField] private Sprite lifeGoneSprite; // The grey fish (LifeGone)
+    [Tooltip("Alive fish icons, ordered left to right")]
+    [SerializeField] private GameObject[] aliveIcons;
 
-    private int lastShownLives = -1; // Remembers the last value, so we only log changes
+    [Tooltip("Dead (Lifenot) icons, same order as aliveIcons")]
+    [SerializeField] private GameObject[] deadIcons;
+
+    private int shownLives = -1;
 
     private void Update()
     {
-        // If the lives manager is missing, say so once and stop
-        if (LivesManager.Instance == null)
-        {
-            Debug.LogWarning("LivesDisplay: no LivesManager in this scene.", this);
-            return;
-        }
+        if (LivesManager.Instance == null) return;
 
         int lives = LivesManager.Instance.Lives;
 
-        // Only update the icons when the number changes
-        if (lives == lastShownLives) return;
+        if (lives != shownLives)
+            Refresh(lives);
+    }
 
-        lastShownLives = lives;
-        Debug.Log($"LivesDisplay: showing {lives} lives.", this);
+    private void Refresh(int lives)
+    {
+        shownLives = lives;
 
-        // Fish up to the current life count stay coloured, the rest turn grey
-        for (int i = 0; i < lifeIcons.Length; i++)
+        for (int i = 0; i < aliveIcons.Length; i++)
         {
-            if (lifeIcons[i] == null)
-            {
-                Debug.LogWarning($"LivesDisplay: Life Icons element {i} is empty.", this);
-                continue;
-            }
+            bool isAlive = i < lives;
 
-            lifeIcons[i].sprite = i < lives ? lifeSprite : lifeGoneSprite;
+            aliveIcons[i].SetActive(isAlive);
+            deadIcons[i].SetActive(!isAlive);
         }
     }
 }

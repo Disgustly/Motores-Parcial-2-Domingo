@@ -1,5 +1,7 @@
 using UnityEngine;
 using System;
+using System.Collections;
+using UnityEngine.SceneManagement;
 
 public class LivesManager : MonoBehaviour
 {
@@ -23,6 +25,13 @@ public class LivesManager : MonoBehaviour
     // Momento (Time.time) hasta el que el jugador es invulnerable.
     // No se guarda a propósito: la inmunidad solo dura mientras el juego está abierto.
     private float invulnerableUntil;
+
+
+    // Fired once when lives reach 0. Players subscribe to destroy themselves.
+    public static event Action OnOutOfLives;
+    [SerializeField] private float gameOverDelay = 2f;
+    [SerializeField] private string menuSceneName = "MainMenu";
+    private bool isGameOver;
 
     // Todas las vidas
     public bool IsFull => Lives >= maxLives;
@@ -129,19 +138,38 @@ public class LivesManager : MonoBehaviour
 
 
     // Quita una vida y empieza el timer de recarga
+    // Quita una vida y empieza el timer de recarga
     public void LoseLife()
     {
         if (Lives <= 0) return;
-
         Lives--;
-
         if (nextLifeTime == DateTime.MinValue)
         {
             nextLifeTime = DateTime.Now.AddMinutes(minutesPerLife);
         }
-
         Save();
+        if (Lives == 0)
+        {
+            StartGameOver();
+        }
     }
+    private void StartGameOver()
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+        OnOutOfLives?.Invoke();
+        StartCoroutine(GameOverRoutine());
+    }
+    private IEnumerator GameOverRoutine()
+    {
+        // Realtime, so the wait still works if Time.timeScale is 0
+        yield return new WaitForSecondsRealtime(gameOverDelay);
+        isGameOver = false;
+        SceneManager.LoadScene(menuSceneName);
+    }
+
+
+
 
 
 
@@ -178,6 +206,16 @@ public class LivesManager : MonoBehaviour
     {
         LoseLife();
     }
+
+
+    [ContextMenu("Reset Lives (Test)")]
+    private void ResetLivesTest()
+    {
+        Lives = maxLives;
+        nextLifeTime = DateTime.MinValue;
+        Save();
+    }
+
 }
 
 

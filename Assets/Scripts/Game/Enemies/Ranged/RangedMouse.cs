@@ -20,6 +20,8 @@ public class RangedMouse : MonoBehaviour
     private int currentLife;       // This mouse only
     private float fireTimer;
     private Collider playerCollider;
+    public Collider RangeCollider => range;
+
 
     private void Awake()
     {
