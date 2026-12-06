@@ -3,7 +3,6 @@ using UnityEngine;
 public class GoldenCloud : MonoBehaviour
 {
     [SerializeField] private WinPanel winPanel;
-    [SerializeField] private AudioSource victorySound;
 
     private bool hasWon;
 
@@ -16,8 +15,7 @@ public class GoldenCloud : MonoBehaviour
 
         hasWon = true;
 
-        if (victorySound != null)
-            victorySound.Play();
+        LevelAudio.PlayVictory();
 
         winPanel.Show();
     }

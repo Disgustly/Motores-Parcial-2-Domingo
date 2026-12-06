@@ -96,7 +96,12 @@ public class MeleeMouse : MonoBehaviour
 
         if (currentLife <= 0)
         {
+            LevelAudio.PlayEnemyHurt();
             Destroy(gameObject);
+        }
+        else
+        {
+            LevelAudio.PlayEnemyDeath();
         }
     }
 

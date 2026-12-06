@@ -21,6 +21,8 @@ public class YarnBall : MonoBehaviour
             Debug.LogError("YarnBall: no CurrencyManager in this scene. Start the game from MainMenu.", this);
         }
 
+        LevelAudio.PlayYarnPickup();
+
         Destroy(gameObject);
     }
 }

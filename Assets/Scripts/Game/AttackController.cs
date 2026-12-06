@@ -33,6 +33,9 @@ public class AttackController : MonoBehaviour
         if (Time.time < nextAttackTime) return;
         nextAttackTime = Time.time + cooldown;
 
+        LevelAudio.PlayPlayerAttack();
+
+
         // Build the attack box in front of the player, on the side they're facing
         Vector3 center = GetBoxCenter();
         Vector3 halfExtents = new Vector3(boxSize.x * 0.5f, boxSize.y * 0.5f, 1f); // Z covers the 2D plane

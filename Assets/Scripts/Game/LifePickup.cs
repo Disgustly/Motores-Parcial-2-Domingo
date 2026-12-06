@@ -27,6 +27,8 @@ public class LifePickup : MonoBehaviour
         // GainLife() adds 1 life and never goes above the maximum
         LivesManager.Instance.GainLife();
 
+        LevelAudio.PlayLifePickup();
+
         Destroy(gameObject);
     }
 }

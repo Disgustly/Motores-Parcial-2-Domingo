@@ -130,7 +130,12 @@ public class LivesManager : MonoBehaviour
 
         LoseLife();
         invulnerableUntil = Time.time + hitCooldown;
+  
+
+        // Hurt sound only if the player survives. At 0 lives the death sound plays instead.
+        if (Lives > 0) LevelAudio.PlayPlayerHurt();
         return true;
+
     }
 
 
@@ -152,11 +157,13 @@ public class LivesManager : MonoBehaviour
         {
             StartGameOver();
         }
+
     }
     private void StartGameOver()
     {
         if (isGameOver) return;
         isGameOver = true;
+        LevelAudio.PlayPlayerDeath();
         OnOutOfLives?.Invoke();
         StartCoroutine(GameOverRoutine());
     }
