@@ -31,15 +31,7 @@ public class InitializateAd : MonoBehaviour
         LevelPlay.Init(androidAppKey);
     }
 
-    private void Update()
-    {
-        // Debug only: delete this block before building for devices
-        if (Input.GetKeyDown(KeyCode.I))
-        {
-            Debug.Log("Probando Init otra vez");
-            LevelPlay.Init(androidAppKey);
-        }
-    }
+   
 
     private void HandleInitSuccess(LevelPlayConfiguration config)
     {
@@ -58,3 +50,4 @@ public class InitializateAd : MonoBehaviour
         LevelPlay.OnInitFailed -= HandleInitFailed;
     }
 }
+

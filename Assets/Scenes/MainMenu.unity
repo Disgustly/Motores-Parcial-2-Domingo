@@ -453,9 +453,9 @@ RectTransform:
   - {fileID: 1226899087}
   - {fileID: 634192312}
   - {fileID: 6030889}
+  - {fileID: 916048419}
   - {fileID: 1507240699}
   - {fileID: 1634389491}
-  - {fileID: 916048419}
   m_Father: {fileID: 2074462399}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3020,7 +3020,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   watchAdButton: {fileID: 1902518415}
   showAtOrBelowLives: 3
-  requireAdReady: 0
+  requireAdReady: 1
 --- !u!1 &934071477
 GameObject:
   m_ObjectHideFlags: 0
@@ -3064,6 +3064,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 937740335}
+  - component: {fileID: 937740338}
+  - component: {fileID: 937740337}
+  - component: {fileID: 937740336}
   m_Layer: 0
   m_Name: AdManager
   m_TagString: Untagged
@@ -3086,6 +3089,47 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &937740336
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937740334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30e1cbc8500622447bfd4312a3a0e99b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  androidAppKey: 2a458911d
+--- !u!114 &937740337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937740334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84616d3b3e57dc149b8d082fe1a92246, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  adUnitId: c7mpyy359nma63t7
+--- !u!114 &937740338
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 937740334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72f06d2619875ec4683faec57dbefd46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  initializeAds: {fileID: 937740336}
+  rewardedAds: {fileID: 937740337}
+  lifeReward: 2
 --- !u!1 &998528788
 GameObject:
   m_ObjectHideFlags: 0
