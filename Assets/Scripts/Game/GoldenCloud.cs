@@ -1,55 +1,26 @@
-using System.Collections;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
-
-[RequireComponent(typeof(AudioSource))]
 public class GoldenCloud : MonoBehaviour
 {
-    [SerializeField] private AudioClip winSound;                
-    [SerializeField] private string mainMenuSceneName = "MainMenu"; 
-    [SerializeField] private float waitBeforeMenu = 2f;         
+    [SerializeField] private WinPanel winPanel;
+    [SerializeField] private AudioSource victorySound;
 
+    private bool hasWon;
 
-    
-    private AudioSource audioSource;
-    private bool reached; // Para que no se repita
-
-    private void Awake()
+    private void OnTriggerEnter(Collider other)
     {
-        audioSource = GetComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-    }
+        if (hasWon) return;
 
+        // Only the player can finish the level
+        if (other.GetComponentInParent<PlayerMovement>() == null) return;
 
+        hasWon = true;
 
-   
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (reached || !other.CompareTag("Player")) return;
+        if (victorySound != null)
+            victorySound.Play();
 
-        reached = true;
-        StartCoroutine(FinishLevel());
-    }
-
-
-
-    private IEnumerator FinishLevel()
-    {
-        // Sonidito
-        if (winSound != null)
-        {
-
-            audioSource.PlayOneShot(winSound);
-
-        }
-
-       
-        yield return new WaitForSecondsRealtime(waitBeforeMenu);
-
-        
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        winPanel.Show();
     }
 }
+
 
