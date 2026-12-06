@@ -82,7 +82,6 @@ public class LivesManager : MonoBehaviour
 
 
 
-
     private void Update()
     {
         // Ignora un duplicado que está a punto de eliminarse
@@ -196,6 +195,23 @@ public class LivesManager : MonoBehaviour
 
         Save();
     }
+
+
+    // Adds several lives at once (used by the rewarded ad). Never goes above the max.
+    public void GainLives(int amount)
+    {
+        if (amount <= 0 || Lives >= maxLives) return;
+
+        Lives = Mathf.Min(Lives + amount, maxLives);
+
+        if (Lives >= maxLives)
+        {
+            nextLifeTime = DateTime.MinValue;
+        }
+
+        Save();
+    }
+
 
 
 

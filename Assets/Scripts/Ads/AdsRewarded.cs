@@ -4,6 +4,9 @@ using System;
 
 public class AdsRewarded : MonoBehaviour
 {
+    // True when an ad is loaded and can be shown
+    public bool IsReady => rewardedAd != null && rewardedAd.IsAdReady();
+
     [SerializeField] private string adUnitId = "c7mpyy359nma63t7";
     public event Action OnAdRewarded;
 

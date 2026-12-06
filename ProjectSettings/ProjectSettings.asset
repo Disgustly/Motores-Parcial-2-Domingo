@@ -923,11 +923,11 @@ PlayerSettings:
   captureStartupLogs: {}
   activeInputHandler: 1
   windowsGamepadBackendHint: 0
-  cloudProjectId: bcdcae8b-27cf-45b9-88f2-7e57baeca329
+  cloudProjectId: 122d0a29-aae3-49ff-9b00-2681beb36e7e
   framebufferDepthMemorylessMode: 0
   qualitySettingsNames: []
-  projectName: Efectos Visuales
-  organizationId: unity_b4cdd0e0273d4b3b5905
+  projectName: Motores Parcial 2 Domingo
+  organizationId: willuma
   cloudEnabled: 0
   legacyClampBlendShapeWeights: 0
   hmiLoadingImage: {fileID: 0}

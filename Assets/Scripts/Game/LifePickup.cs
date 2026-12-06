@@ -2,9 +2,6 @@ using UnityEngine;
 
 public class LifePickup : MonoBehaviour
 {
-    [Tooltip("The player can only collect this with at least this many lives")]
-    [SerializeField] private int minLivesToCollect = 4;
-
     private bool collected;
 
     private void OnTriggerEnter(Collider other)
@@ -19,8 +16,8 @@ public class LifePickup : MonoBehaviour
             return;
         }
 
-        // Not enough lives: leave the pickup in the level
-        if (LivesManager.Instance.Lives < minLivesToCollect) return;
+        // Already at full lives: leave the pickup in the level
+        if (LivesManager.Instance.IsFull) return;
 
         collected = true;
 
@@ -32,4 +29,5 @@ public class LifePickup : MonoBehaviour
         Destroy(gameObject);
     }
 }
+
 

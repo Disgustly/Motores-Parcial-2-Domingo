@@ -5,13 +5,17 @@ public class AdManager : MonoBehaviour
     public InitializateAd initializeAds;
     public AdsRewarded rewardedAds;
 
-    [SerializeField] private int rewardAmount = 10; 
+    [Header("Rewards")]
+    [Tooltip("Lives given when the player finishes a rewarded ad")]
+    [SerializeField] private int lifeReward = 2;
 
     public static AdManager instance { get; private set; }
 
+    // True when a rewarded ad is loaded and the button can use it
+    public bool IsRewardedReady => rewardedAds != null && rewardedAds.IsReady;
+
     private void Awake()
     {
-
         if (instance != null)
         {
             Destroy(gameObject);
@@ -19,7 +23,7 @@ public class AdManager : MonoBehaviour
         }
 
         instance = this;
-        DontDestroyOnLoad(gameObject); 
+        DontDestroyOnLoad(gameObject);
     }
 
     private void OnEnable()
@@ -42,29 +46,25 @@ public class AdManager : MonoBehaviour
 
     private void HandleAdRewarded()
     {
-        Debug.Log("RECOMPENSA RECIBIDA");
-
-      
-        if (CurrencyManager.Instance != null)
+        if (LivesManager.Instance != null)
         {
-            CurrencyManager.Instance.AddCoins(rewardAmount);
+            LivesManager.Instance.GainLives(lifeReward);
         }
         else
         {
-            Debug.LogError("No CurrencyManager found. The reward was not given.", this);
+            Debug.LogError("AdManager: no LivesManager found. The reward was not given.", this);
         }
     }
 
     private void HandleInitialized()
     {
-        Debug.Log("HANDLE INITIALIZED");
-
         if (rewardedAds != null)
         {
             rewardedAds.LoadRewardedAd();
         }
     }
 
+    // Called by LifeAdButton
     public void ShowRewardedAd()
     {
         if (rewardedAds != null)
@@ -77,3 +77,5 @@ public class AdManager : MonoBehaviour
         }
     }
 }
+
+
