@@ -5,28 +5,35 @@ public class LivesManager : MonoBehaviour
 {
     public static LivesManager Instance;
 
-    [SerializeField] private int maxLives = 5;          
+    [SerializeField] private int maxLives = 5;
     [SerializeField] private float minutesPerLife = 30f;
 
-    //Cambia atravez de GainLife() y LoseLife()
+    // Segundos de inmunidad después de cada golpe
+    [SerializeField] private float hitCooldown = 3f;
+
+    // Cambia a través de GainLife() y LoseLife()
     public int Lives;
 
     private const string LivesKey = "PlayerLives";
     private const string NextLifeKey = "NextLifeTime";
 
-
-    // Timertimertimertimer
-
+    // Timer de recarga de vidas
     private DateTime nextLifeTime;
 
+    // Momento (Time.time) hasta el que el jugador es invulnerable.
+    // No se guarda a propósito: la inmunidad solo dura mientras el juego está abierto.
+    private float invulnerableUntil;
 
-
-
-
-    //Todas las vidas
+    // Todas las vidas
     public bool IsFull => Lives >= maxLives;
 
-    // Tiempo que falta para la siguiente vida, si no hay timer da 0
+    // True mientras el jugador está protegido tras un golpe
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
+
+    // Tiempo que falta para la siguiente vida. Si no hay timer, da 0.
+
+
+
     public TimeSpan TimeUntilNextLife
     {
         get
@@ -41,11 +48,9 @@ public class LivesManager : MonoBehaviour
 
 
 
-
-
     private void Awake()
     {
-        // Borrar copia
+        // Borra la copia si ya existe un manager
         if (Instance != null)
         {
             Destroy(gameObject);
@@ -55,24 +60,23 @@ public class LivesManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-
-
-        // PlayerPrefs Guardar vidas y tiempo de la siguiente vida
+        // Carga las vidas y la hora de la siguiente vida
         Lives = PlayerPrefs.GetInt(LivesKey, maxLives);
 
         long savedTime = long.Parse(PlayerPrefs.GetString(NextLifeKey, "0"));
         if (savedTime != 0)
         {
-
             nextLifeTime = DateTime.FromBinary(savedTime);
         }
     }
 
 
 
-    private void Update() //Update para el timer de recarga de vidas
+
+
+    private void Update()
     {
-        // Ignorar un duplicado que está a punto de ser eliminado
+        // Ignora un duplicado que está a punto de eliminarse
         if (Instance != this) return;
 
         if (Lives >= maxLives)
@@ -85,7 +89,7 @@ public class LivesManager : MonoBehaviour
             return;
         }
 
-        // Funciona timer porfi
+        // Inicia el timer si faltan vidas y no hay uno activo
         if (nextLifeTime == DateTime.MinValue)
         {
             nextLifeTime = DateTime.Now.AddMinutes(minutesPerLife);
@@ -93,13 +97,12 @@ public class LivesManager : MonoBehaviour
             return;
         }
 
-       
         if (DateTime.Now < nextLifeTime) return;
 
-        // + 1 vida 
+        // Recupera una vida
         Lives++;
 
-        // Reinicia el timer si faltan vidas, sino no
+        // Reinicia el timer si todavía faltan vidas, si no lo para
         nextLifeTime = Lives < maxLives ? nextLifeTime.AddMinutes(minutesPerLife) : DateTime.MinValue;
         Save();
     }
@@ -109,14 +112,29 @@ public class LivesManager : MonoBehaviour
 
 
 
-    //Jugador lastimado
+    // Llamado por los enemigos mientras tocan al jugador.
+    // Devuelve true solo si el golpe realmente cuenta.
+    public bool TryHitPlayer()
+    {
+        if (IsInvulnerable) return false;
+        if (Lives <= 0) return false;
+
+        LoseLife();
+        invulnerableUntil = Time.time + hitCooldown;
+        return true;
+    }
+
+
+
+
+
+    // Quita una vida y empieza el timer de recarga
     public void LoseLife()
     {
         if (Lives <= 0) return;
 
         Lives--;
 
-        // Empieza timer de vida
         if (nextLifeTime == DateTime.MinValue)
         {
             nextLifeTime = DateTime.Now.AddMinutes(minutesPerLife);
@@ -138,7 +156,7 @@ public class LivesManager : MonoBehaviour
 
         if (Lives >= maxLives)
         {
-            nextLifeTime = DateTime.MinValue; 
+            nextLifeTime = DateTime.MinValue;
         }
 
         Save();
@@ -155,16 +173,11 @@ public class LivesManager : MonoBehaviour
         PlayerPrefs.Save();
     }
 
-
-
-
-
-
-    
     [ContextMenu("Lose Life (Test)")]
     private void LoseLifeTest()
     {
         LoseLife();
     }
 }
+
 
